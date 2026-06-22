@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Mini System</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#111;
+  color:white;
+}
+
+/* LOGIN */
+#login{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.box{
+  width:300px;
+  background:#222;
+  padding:20px;
+  border-radius:10px;
+  text-align:center;
+}
+
+input{
+  width:90%;
+  padding:10px;
+  margin:8px 0;
+}
+
+button{
+  padding:10px;
+  width:95%;
+  margin-top:10px;
+  cursor:pointer;
+}
+
+/* NAV */
+nav{
+  background:#000;
+  padding:10px;
+  display:none;
+}
+
+nav button{
+  width:auto;
+  margin:5px;
+}
+
+/* PAGES */
+.page{
+  display:none;
+  padding:20px;
+}
+
+/* GORILLA */
+#gorilla{
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+}
+
+#gorilla img{
+  width:100%;
+  height:100%;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+  <div class="box">
+    <h2>🔐 Login</h2>
+    <input id="u" placeholder="Username">
+    <input id="p" type="password" placeholder="Password">
+    <button onclick="login()">Enter</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <button onclick="show('dash')">Dashboard</button>
+  <button onclick="show('game')">Game</button>
+  <button onclick="show('ai')">AI Chat</button>
+  <button onclick="gorilla()">Reward</button>
+</nav>
+
+<!-- DASHBOARD -->
+<div id="dash" class="page">
+  <h2>📊 Dashboard</h2>
+  <p>Welcome to system panel</p>
+</div>
+
+<!-- GAME -->
+<div id="game" class="page">
+  <h2>🎮 Mini Game</h2>
+  <button onclick="score()">Click me</button>
+  <p id="s">Score: 0</p>
+</div>
+
+<!-- AI -->
+<div id="ai" class="page">
+  <h2>🧠 AI Chat</h2>
+  <input id="msg" placeholder="Type something...">
+  <button onclick="reply()">Send</button>
+  <p id="out"></p>
+</div>
+
+<!-- GORILLA -->
+<div id="gorilla">
+  <img src="31dc76b88cfba521b6f3836b8f439a03.jpg">
+</div>
+
+<script>
+
+let scoreValue = 0;
+
+function login(){
+  let u=document.getElementById("u").value;
+  let p=document.getElementById("p").value;
+
+  if(u && p){
+    document.getElementById("login").style.display="none";
+    document.getElementById("nav").style.display="block";
+    show('dash');
+  }
+}
+
+function show(page){
+
+  document.querySelectorAll('.page').forEach(p=>p.style.display="none");
+  document.getElementById(page).style.display="block";
+}
+
+function score(){
+  scoreValue++;
+  document.getElementById("s").innerText="Score: "+scoreValue;
+}
+
+function reply(){
+  let m=document.getElementById("msg").value;
+  document.getElementById("out").innerText="AI: "+m+" 🤖";
+}
+
+function gorilla(){
+  document.getElementById("gorilla").style.display="block";
+  document.documentElement.requestFullscreen?.();
+}
+
+</script>
+
+</body>
+</html>
